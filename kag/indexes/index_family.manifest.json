@@ -9,49 +9,49 @@
     "assembly": "deterministic-on-demand",
     "files": [
       {
-        "content_digest": "2b4227efc75232a5ba0450f2d2d593a0d46e680ea8d3ea858d96899526a6fe38",
+        "content_digest": "2dff5f8efcdb0e56f32c81638bed8e5003cd838fb43e95d613f0dbfabcfad4f8",
         "kind": "source",
         "path": "kag/indexes/source_surface_index.json",
         "records": 94,
         "schema_version": "aoa-repo-local-kag-index-v2"
       },
       {
-        "content_digest": "fa69d0c4d64604fa92b9c715d9db4a5fd8ff3d9086e9a3d422f2905a0b014d70",
+        "content_digest": "e0b0c72140c4af4703a124a536e03620ccb2db7fbab8c79675cacd76075299d8",
         "kind": "artifact",
         "path": "kag/indexes/repo_artifact_index.json",
         "records": 94,
         "schema_version": "aoa-repo-local-kag-repository-index-v2"
       },
       {
-        "content_digest": "5a9ccc97672eac3a3df3aba5c9cdbec381ac6810d197f56a1ed5c272174b4d45",
+        "content_digest": "b97315fcdc8882b245299b9c6cde2881741ad7f03476ca184bfa777ccb46f80e",
         "kind": "anchor",
         "path": "kag/indexes/repo_anchor_index.json",
         "records": 805,
         "schema_version": "aoa-repo-local-kag-repository-index-v2"
       },
       {
-        "content_digest": "799b541feee116552dd863ac1fd576c7323b6c02a7826a1793a8ea0a0fb71971",
+        "content_digest": "ac271e11bc0d17985a24691f35ffd639100b37b79ec4e9bc8e334dcd65aa6730",
         "kind": "entity",
         "path": "kag/indexes/repo_entity_index.json",
         "records": 299,
         "schema_version": "aoa-repo-local-kag-repository-index-v2"
       },
       {
-        "content_digest": "c01b2e1385e62cf3f293af42320501dba02582b70a2ce3aea7575de1e2d53545",
+        "content_digest": "32b660ae2d7d1a88e0c11127453222df88350a20a92ac8389b15dbc3f0f478db",
         "kind": "event",
         "path": "kag/indexes/repo_event_index.json",
-        "records": 22,
+        "records": 23,
         "schema_version": "aoa-repo-local-kag-repository-index-v2"
       },
       {
-        "content_digest": "e2df2d07f970e5784c8121d9ff2a784f5f4678fbfccdb1bee63dbe98b4e45d25",
+        "content_digest": "f62530510232016711c8ad9b2eeb1cb7e79e6b52f0eeb41f1b258f7b519a5c87",
         "kind": "assertion",
         "path": "kag/indexes/repo_assertion_index.json",
         "records": 174,
         "schema_version": "aoa-repo-local-kag-repository-index-v2"
       },
       {
-        "content_digest": "bb11a84194999c0268ab9ee4c1be656602f7e1a1db39297b1c15127e23aacbbc",
+        "content_digest": "9af74beae39b128cb06ee511d92b428d1127633bb9676057a3baa8fa50ed16b2",
         "kind": "relation",
         "path": "kag/indexes/repo_relation_index.json",
         "records": 658,
@@ -62,10 +62,10 @@
   },
   "family_identity": {
     "artifact_kind": "repo_local_kag_portable_family",
-    "content_digest": "52593169e259b2f695542a6b9edc9a44d2001e125b776dbf7c4270392b82c7f2",
+    "content_digest": "5cfa43637054f5e696f2643d64774054b0350387d9200d93c4427cbea968d46e",
     "local_id": "family:repo-local:portable-record-corpus",
     "schema_ref": "aoa-kag:schemas/repo-local-kag-family-manifest.schema.json",
-    "source_snapshot": "sha256:2b4227efc75232a5ba0450f2d2d593a0d46e680ea8d3ea858d96899526a6fe38"
+    "source_snapshot": "sha256:2dff5f8efcdb0e56f32c81638bed8e5003cd838fb43e95d613f0dbfabcfad4f8"
   },
   "normalization": {
     "anchor_defaults": {
@@ -320,12 +320,12 @@
       "records": 2
     },
     {
-      "bytes": 1253,
-      "digest": "sha256:b49671af8c91352e799307d5a3ee2265bfeee80d68753610ab0043bd23e27acc",
+      "bytes": 2808,
+      "digest": "sha256:f16f9c9669a5932e6068768b18741aeb8e28f19eb15c1921520640336895b413",
       "kind": "event",
       "path": "kag/indexes/shards/event/2.jsonl",
       "range": "2",
-      "records": 1
+      "records": 2
     },
     {
       "bytes": 749,
@@ -368,12 +368,20 @@
       "records": 1
     },
     {
-      "bytes": 9681,
-      "digest": "sha256:761d27db0361496c3cfd9fb70439a5e8a483f28cd0f7d28075eb0c7697c88289",
+      "bytes": 904,
+      "digest": "sha256:5a88ffb79d3e51230f9890f9381ee9482317ef8faf77e78927d2d586626bd06b",
+      "kind": "event",
+      "path": "kag/indexes/shards/event/9.jsonl",
+      "range": "9",
+      "records": 1
+    },
+    {
+      "bytes": 8156,
+      "digest": "sha256:34ba5a09f89ee4430bc7f19724374e511a1514d3170863aa5b9c315c64fea406",
       "kind": "event",
       "path": "kag/indexes/shards/event/b.jsonl",
       "range": "b",
-      "records": 3
+      "records": 2
     },
     {
       "bytes": 4828,
@@ -497,7 +505,7 @@
     },
     {
       "bytes": 26546,
-      "digest": "sha256:9cd6206184c5cd1b397c2f53834fabaa03ed12524ca14c8ea4ce209cc9f413b4",
+      "digest": "sha256:43611a4b52a779b30f7de258f204f5568a3a39799891cb2bf8bff8ca6aca6ef9",
       "kind": "source",
       "path": "kag/indexes/shards/source/c.jsonl",
       "range": "c",
@@ -591,7 +599,7 @@
     },
     "index_identity": {
       "artifact_kind": "source_surface_index",
-      "content_digest": "2b4227efc75232a5ba0450f2d2d593a0d46e680ea8d3ea858d96899526a6fe38",
+      "content_digest": "2dff5f8efcdb0e56f32c81638bed8e5003cd838fb43e95d613f0dbfabcfad4f8",
       "local_id": "index:repo-local:source-surfaces",
       "schema_ref": "aoa-kag:schemas/repo-local-kag-index.schema.json"
     },
@@ -689,11 +697,11 @@
   },
   "summary": {
     "anchor_records": 805,
-    "canonical_records": 921,
-    "event_records": 22,
-    "shard_bytes": 970277,
-    "shards": 44,
+    "canonical_records": 922,
+    "event_records": 23,
+    "shard_bytes": 971211,
+    "shards": 45,
     "source_records": 94,
-    "tracked_bytes": 989487
+    "tracked_bytes": 990657
   }
 }
