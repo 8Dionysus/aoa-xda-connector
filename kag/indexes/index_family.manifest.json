@@ -9,49 +9,49 @@
     "assembly": "deterministic-on-demand",
     "files": [
       {
-        "content_digest": "2dff5f8efcdb0e56f32c81638bed8e5003cd838fb43e95d613f0dbfabcfad4f8",
+        "content_digest": "8c6a943872d70711d2d8845f0cc0cd3450713978f9c74c708bee87ea59261b9b",
         "kind": "source",
         "path": "kag/indexes/source_surface_index.json",
         "records": 94,
         "schema_version": "aoa-repo-local-kag-index-v2"
       },
       {
-        "content_digest": "e0b0c72140c4af4703a124a536e03620ccb2db7fbab8c79675cacd76075299d8",
+        "content_digest": "b1770014170cc93f536d169298905736675a7cc24b1fd3ddb5c298419b299cd3",
         "kind": "artifact",
         "path": "kag/indexes/repo_artifact_index.json",
         "records": 94,
         "schema_version": "aoa-repo-local-kag-repository-index-v2"
       },
       {
-        "content_digest": "b97315fcdc8882b245299b9c6cde2881741ad7f03476ca184bfa777ccb46f80e",
+        "content_digest": "f45934b7aedd13348c8035985fb2398315a0176cc18d20e6f0ccbfdba0400c88",
         "kind": "anchor",
         "path": "kag/indexes/repo_anchor_index.json",
         "records": 805,
         "schema_version": "aoa-repo-local-kag-repository-index-v2"
       },
       {
-        "content_digest": "ac271e11bc0d17985a24691f35ffd639100b37b79ec4e9bc8e334dcd65aa6730",
+        "content_digest": "d8425ad71343a5d7c308c0500af5799ed1a1672f61b4ed4fff7dcf97d454804d",
         "kind": "entity",
         "path": "kag/indexes/repo_entity_index.json",
         "records": 299,
         "schema_version": "aoa-repo-local-kag-repository-index-v2"
       },
       {
-        "content_digest": "32b660ae2d7d1a88e0c11127453222df88350a20a92ac8389b15dbc3f0f478db",
+        "content_digest": "b5611f0c3427759b6af25cab8dbf80dcaaa1f6d0d3a83357b9f344860cf50966",
         "kind": "event",
         "path": "kag/indexes/repo_event_index.json",
         "records": 23,
         "schema_version": "aoa-repo-local-kag-repository-index-v2"
       },
       {
-        "content_digest": "f62530510232016711c8ad9b2eeb1cb7e79e6b52f0eeb41f1b258f7b519a5c87",
+        "content_digest": "483c8778c5511162a57c6476d9b3346b7fd2cba4f75795df04bec390a55d18c2",
         "kind": "assertion",
         "path": "kag/indexes/repo_assertion_index.json",
         "records": 174,
         "schema_version": "aoa-repo-local-kag-repository-index-v2"
       },
       {
-        "content_digest": "9af74beae39b128cb06ee511d92b428d1127633bb9676057a3baa8fa50ed16b2",
+        "content_digest": "9a1ab1d8b864dc00ba110ccf569642179b8a4dca49d631cecadd93cae50b1cb0",
         "kind": "relation",
         "path": "kag/indexes/repo_relation_index.json",
         "records": 658,
@@ -62,10 +62,10 @@
   },
   "family_identity": {
     "artifact_kind": "repo_local_kag_portable_family",
-    "content_digest": "5cfa43637054f5e696f2643d64774054b0350387d9200d93c4427cbea968d46e",
+    "content_digest": "76780c03c5d0abae1685fa3a9ebd44914a70f4158d10a86f06377f1e3825dd2b",
     "local_id": "family:repo-local:portable-record-corpus",
     "schema_ref": "aoa-kag:schemas/repo-local-kag-family-manifest.schema.json",
-    "source_snapshot": "sha256:2dff5f8efcdb0e56f32c81638bed8e5003cd838fb43e95d613f0dbfabcfad4f8"
+    "source_snapshot": "sha256:8c6a943872d70711d2d8845f0cc0cd3450713978f9c74c708bee87ea59261b9b"
   },
   "normalization": {
     "anchor_defaults": {
@@ -505,7 +505,7 @@
     },
     {
       "bytes": 26546,
-      "digest": "sha256:43611a4b52a779b30f7de258f204f5568a3a39799891cb2bf8bff8ca6aca6ef9",
+      "digest": "sha256:b01255e2a5a96a878e291914982d1458f652ae747c2f945070350181b71f6ddd",
       "kind": "source",
       "path": "kag/indexes/shards/source/c.jsonl",
       "range": "c",
@@ -599,7 +599,7 @@
     },
     "index_identity": {
       "artifact_kind": "source_surface_index",
-      "content_digest": "2dff5f8efcdb0e56f32c81638bed8e5003cd838fb43e95d613f0dbfabcfad4f8",
+      "content_digest": "8c6a943872d70711d2d8845f0cc0cd3450713978f9c74c708bee87ea59261b9b",
       "local_id": "index:repo-local:source-surfaces",
       "schema_ref": "aoa-kag:schemas/repo-local-kag-index.schema.json"
     },
