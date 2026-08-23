@@ -205,6 +205,14 @@ def stats_root() -> Path:
     fail("exact aoa-stats provider checkout is unavailable; set AOA_STATS_ROOT to v0.2.0")
 
 
+def worktree_status() -> str:
+    raw = output(["git", "status", "--porcelain", "--untracked-files=all"])
+    allowed_dependency_prefix = "?? .deps/aoa-stats"
+    return "\n".join(
+        line for line in raw.splitlines() if not line.startswith(allowed_dependency_prefix)
+    )
+
+
 def run_owner_validators() -> None:
     commands = [
         [sys.executable, "-B", "scripts/validate_connector.py"],
@@ -223,7 +231,7 @@ def run_owner_validators() -> None:
 
 
 def verify_clean_synced_main(*, prep: bool) -> str:
-    status = output(["git", "status", "--porcelain", "--untracked-files=all"])
+    status = worktree_status()
     if status:
         fail(f"tracked or untracked worktree changes remain:\n{status}")
     fetch = run(["git", "fetch", "--tags", "origin"])
@@ -250,7 +258,7 @@ def verify_release_candidate(*, prep: bool) -> tuple[str, str, list[dict[str, st
     head = verify_clean_synced_main(prep=prep)
     run_owner_validators()
     artifacts = build_distribution()
-    final_status = output(["git", "status", "--porcelain", "--untracked-files=all"])
+    final_status = worktree_status()
     if final_status:
         fail(f"owner validators left worktree drift:\n{final_status}")
     return head, section, artifacts
