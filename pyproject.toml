@@ -13,7 +13,7 @@ authors = [{ name = "8Dionysus" }]
 dependencies = []
 
 [project.optional-dependencies]
-dev = ["build>=1.2", "pytest>=8"]
+dev = ["build>=1.2", "pytest>=8", "wheel>=0.42"]
 
 [project.scripts]
 aoa-xda = "aoa_xda_connector.cli:main"
