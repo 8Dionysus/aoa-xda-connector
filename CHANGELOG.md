@@ -6,7 +6,105 @@ release record, not a commit dump or a runtime health report.
 
 ## [Unreleased]
 
-Reserved for changes after `v0.1.1`.
+Reserved for changes after `v0.1.2`.
+
+## [0.1.2] - 2026-08-23
+
+### Summary
+
+- Corrective source release revalidating the XDA connector against the exact
+  final `aoa-kag@v0.5.2` provider and `aoa-stats@v0.2.2` provider.
+- Preserves the public-only, media-free, download-disabled source boundary and
+  the reference-only local measurement semantics.
+- Keeps `v0.1.0` and `v0.1.1` immutable while publishing the successor required
+  to carry the corrected provider, action, and generated-consumer contract.
+
+### Added
+
+- Decision record `AOA-XDA-D-0004` for exact KAG provider revalidation and the
+  separate reusable-action identity.
+- Explicit CI declarations for KAG provider `v0.5.2` at commit
+  `8136d3eb629da28cea1206d13a8f1df52ee14739`, KAG action source commit
+  `cc0ba190c932921f1e23dff4536229f359275f8a`, action blob
+  `70df507f883dd6bf669aaa15d0808a623eccb6b4`, and action content digest
+  `4f6e18947e00a818d6c2efcd93381c7eb710aa5481933deeb399c300e9a8a8d5`.
+
+### Changed
+
+- CI and `scripts/release_check.py` now require the exact published
+  `aoa-kag@v0.5.2` and `aoa-stats@v0.2.2` provider commits, while checking the
+  KAG action identity separately.
+- Release metadata advances to `v0.1.2`; the owner release route still
+  creates only a source-only GitHub Release with no uploaded assets.
+- The compatibility canary pins `aoa-stats` to the exact final provider while
+  retaining its documented moving-sibling boundary; this is not immutable
+  release proof.
+- The local KAG family is regenerated with the final KAG provider builder and
+  remains a derived source-linked record surface.
+
+### Fixed
+
+- Removed the stale KAG provider and action assumptions from the XDA consumer
+  CI and release-prep route.
+- Repaired the exact-current generated KAG family drift reproduced against the
+  final KAG provider without hand-editing generated readers.
+- Kept provider, action, artifact, runtime, proof, delivery, closure, and
+  acceptance claims separate.
+
+### Deprecated
+
+- None. The prior `v0.1.0` and `v0.1.1` releases remain supported as immutable
+  historical source evidence and are not rewritten.
+
+### Removed
+
+- No connector capability or policy route is removed. Account, private,
+  attachment, media, download, write, reply, broad-crawl, and internal-search
+  routes remain outside the admitted contract.
+
+### Security
+
+- Source access remains `public`, media policy remains `none`, downloads remain
+  disabled, and default execution remains offline and read-only.
+- The provider and reusable action are independently pinned to immutable
+  identities; no moving or stale KAG input is admitted by the release gate.
+- No package-registry, XDA artifact-admission, runtime, or proof claim is
+  created by this source-only release. Unknown/no-registry-record artifact
+  evidence remains visible.
+
+### Validation
+
+- Exact final KAG owner-family generation, validation, assembly, and the exact
+  `aoa-stats@v0.2.2` local stats-port validation are run against clean task-local
+  checkouts.
+- Owner connector validation, focused contract tests, full test suite, CLI
+  doctor/policy/fixture/index/graph/eval smoke routes, local eval-port
+  inspection, release-prep, GitHub CI, tag identity, release body, latest
+  marker, and empty-asset checks are run by the release handoff.
+- Artifact verdicts, runtime health, proof, delivery closure, and human
+  acceptance remain reported separately rather than inferred from green source
+  validation.
+
+### Notes
+
+- This is a release-worthy consumer correction, not a local stats semantic
+  change: the ten-occurrence reference measurement, ratio-of-sums aggregation,
+  missing/unknown/stale vocabulary, source revision requirement, and authority
+  ceiling remain unchanged.
+- Local wheel and sdist outputs are temporary validation evidence only. GitHub
+  source archives are not signed release assets.
+- Live XDA coverage, account-visible behavior, media retrieval, runtime health,
+  central eval proof, artifact admission, delivery, closure, and human
+  acceptance are not established by this source release.
+
+### First-Parent Reconciliation
+
+Previous release boundary: `v0.1.1` at `166a166f59bf819232a10e0046ee17a6a801542e`.
+First-parent range: `v0.1.1..HEAD`.
+
+| Range | Human release entry | Classification and reason |
+| --- | --- | --- |
+| `v0.1.1..HEAD` | Exact `aoa-kag@v0.5.2` consumer revalidation | One bounded corrective successor scope: exact provider and action identities, generated-family repair, release metadata, decision rationale, and source-only artifact boundaries. The exact landed commit and PR are recorded in the execution handoff. |
 
 ## [0.1.1] - 2026-08-23
 

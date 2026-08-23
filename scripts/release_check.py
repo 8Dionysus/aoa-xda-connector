@@ -16,14 +16,17 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-RELEASE_VERSION = "0.1.1"
+RELEASE_VERSION = "0.1.2"
 RELEASE_TAG = f"v{RELEASE_VERSION}"
-PREVIOUS_RELEASE_TAG = "v0.1.0"
-PREVIOUS_RELEASE_COMMIT = "58a53f69bd4ecb2d40a24534bd42f0ce0148367b"
-KAG_TAG = "v0.5.0"
-KAG_COMMIT = "813a7f69dc96ec031dad9b897a6991792cc48b7a"
-STATS_TAG = "v0.2.1"
-STATS_COMMIT = "339ecb2db22ac4552fa88756b650896ebbff5b56"
+PREVIOUS_RELEASE_TAG = "v0.1.1"
+PREVIOUS_RELEASE_COMMIT = "166a166f59bf819232a10e0046ee17a6a801542e"
+KAG_TAG = "v0.5.2"
+KAG_COMMIT = "8136d3eb629da28cea1206d13a8f1df52ee14739"
+KAG_ACTION_COMMIT = "cc0ba190c932921f1e23dff4536229f359275f8a"
+KAG_ACTION_BLOB_SHA1 = "70df507f883dd6bf669aaa15d0808a623eccb6b4"
+KAG_ACTION_CONTENT_SHA256 = "4f6e18947e00a818d6c2efcd93381c7eb710aa5481933deeb399c300e9a8a8d5"
+STATS_TAG = "v0.2.2"
+STATS_COMMIT = "f119805cda69b3edeb2a4c5e407368d70e68650d"
 FIRST_PARENT_SCOPE = f"{PREVIOUS_RELEASE_TAG}..HEAD"
 RELEASE_HEADINGS = (
     "### Summary",
@@ -148,8 +151,20 @@ def verify_release_surfaces() -> str:
         fail("route allowlist is missing the machine-readable public/none boundary")
 
     workflow = (ROOT / ".github" / "workflows" / "validate.yml").read_text(encoding="utf-8")
-    if f"8Dionysus/aoa-kag/.github/actions/repo-local-kag-index@{KAG_COMMIT}" not in workflow:
-        fail("CI is not pinned to the exact published aoa-kag provider commit")
+    declarations = {
+        "AOA_KAG_PROVIDER_TAG": KAG_TAG,
+        "AOA_KAG_PROVIDER_COMMIT": KAG_COMMIT,
+        "AOA_KAG_ACTION_COMMIT": KAG_ACTION_COMMIT,
+        "AOA_KAG_ACTION_BLOB_SHA1": KAG_ACTION_BLOB_SHA1,
+        "AOA_KAG_ACTION_CONTENT_SHA256": KAG_ACTION_CONTENT_SHA256,
+        "AOA_STATS_PROVIDER_TAG": STATS_TAG,
+        "AOA_STATS_PROVIDER_COMMIT": STATS_COMMIT,
+    }
+    for name, value in declarations.items():
+        if f"{name}: {value}" not in workflow:
+            fail(f"CI is missing the exact {name} declaration")
+    if f"8Dionysus/aoa-kag/.github/actions/repo-local-kag-index@{KAG_ACTION_COMMIT}" not in workflow:
+        fail("CI is not pinned to the separate exact aoa-kag action source commit")
     if f"ref: {STATS_COMMIT}" not in workflow:
         fail("CI is not pinned to the exact published aoa-stats provider commit")
     if "6a79e62c7d20b6b11406dee78f409ada4a51bb3f" in workflow:
@@ -276,7 +291,15 @@ def main() -> int:
                 "changelog_section_sha256": hashlib.sha256(section.encode("utf-8")).hexdigest(),
                 "package_artifacts": artifacts,
                 "provider_refs": {
-                    "aoa-kag": {"tag": KAG_TAG, "commit": KAG_COMMIT},
+                    "aoa-kag": {
+                        "tag": KAG_TAG,
+                        "commit": KAG_COMMIT,
+                        "action": {
+                            "source_commit": KAG_ACTION_COMMIT,
+                            "blob_sha1": KAG_ACTION_BLOB_SHA1,
+                            "content_sha256": KAG_ACTION_CONTENT_SHA256,
+                        },
+                    },
                     "aoa-stats": {"tag": STATS_TAG, "commit": STATS_COMMIT},
                 },
                 "previous_release": {
