@@ -15,7 +15,7 @@ ROOT = release_check.ROOT
 RELEASE_VERSION = release_check.RELEASE_VERSION
 RELEASE_TAG = release_check.RELEASE_TAG
 SLUG = "8Dionysus/aoa-xda-connector"
-RELEASE_DATE = "2026-08-22"
+RELEASE_DATE = "2026-08-23"
 
 
 def fail(message: str) -> None:
