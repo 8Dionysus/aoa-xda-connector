@@ -9,49 +9,49 @@
     "assembly": "deterministic-on-demand",
     "files": [
       {
-        "content_digest": "f36ca97f09a4e003f1900e9a745b6ab0c8a8b5c276b73bbe857eff4f7db6493d",
+        "content_digest": "900dfcab0d0ed6bf5109421d93b3fc453a58c59d30db904e9470e49c0b6da380",
         "kind": "source",
         "path": "kag/indexes/source_surface_index.json",
         "records": 98,
         "schema_version": "aoa-repo-local-kag-index-v2"
       },
       {
-        "content_digest": "3844b8ac4a8bbcfb3cbe6356c3f8b1c81de40d948de86e46c3fcdebff0e4a3f3",
+        "content_digest": "6ce43564abc9d99a275627e539a8e1997a9d60fb246042efaf609362ab8a5290",
         "kind": "artifact",
         "path": "kag/indexes/repo_artifact_index.json",
         "records": 98,
         "schema_version": "aoa-repo-local-kag-repository-index-v2"
       },
       {
-        "content_digest": "bca965c2a2be81411b7eb9d8b505cbe4fc3b7d38996ae5f41a86ea52ddaf3f14",
+        "content_digest": "6ffdada012319a322e6423e04c7d43999f54a1389a98831bffc66dc54ea10543",
         "kind": "anchor",
         "path": "kag/indexes/repo_anchor_index.json",
         "records": 874,
         "schema_version": "aoa-repo-local-kag-repository-index-v2"
       },
       {
-        "content_digest": "70657fabda489916513361c0fdc0a5cb8f332533cd5a7d9aefc260eba4dc5063",
+        "content_digest": "c7ea18d7f37cafbf8bf031ee77752a7b4b50a39094e460acd9606aa6fc3beb92",
         "kind": "entity",
         "path": "kag/indexes/repo_entity_index.json",
         "records": 332,
         "schema_version": "aoa-repo-local-kag-repository-index-v2"
       },
       {
-        "content_digest": "68bfbecbcdd4134913cceab7336b6c893e6907891c0e7aaf7f2d41109e8e56a7",
+        "content_digest": "77763f5945f8cc7f541c1ef57f855f0f281e179209ee7db55f4fa3b8c580b4be",
         "kind": "event",
         "path": "kag/indexes/repo_event_index.json",
         "records": 28,
         "schema_version": "aoa-repo-local-kag-repository-index-v2"
       },
       {
-        "content_digest": "b8f266a54a94397ec85f603c17ad18de2efc04e2fb715eda596a44eb69dfc3b3",
+        "content_digest": "0c330c3ced0370b4756edf4859894f5d51c4dabb1527d27d46c29cda2d1b5962",
         "kind": "assertion",
         "path": "kag/indexes/repo_assertion_index.json",
         "records": 182,
         "schema_version": "aoa-repo-local-kag-repository-index-v2"
       },
       {
-        "content_digest": "c42b26aa7c73aca33dfe9c78287173c78c1b70403bfaa5c8987f4b1b54a2364e",
+        "content_digest": "bad68a52372607d0d3351955860cb7425ba410e52c6932d0e093e28c25da0f1b",
         "kind": "relation",
         "path": "kag/indexes/repo_relation_index.json",
         "records": 724,
@@ -62,10 +62,10 @@
   },
   "family_identity": {
     "artifact_kind": "repo_local_kag_portable_family",
-    "content_digest": "2f09b0e64cb1e8040a426ac766f1f04f925a1c080c83c6b65d78020e8e6059d2",
+    "content_digest": "ca4af675d6cb69e07227f0286243cf9bd76690108d9e6b48136779849ae93db8",
     "local_id": "family:repo-local:portable-record-corpus",
     "schema_ref": "aoa-kag:schemas/repo-local-kag-family-manifest.schema.json",
-    "source_snapshot": "sha256:f36ca97f09a4e003f1900e9a745b6ab0c8a8b5c276b73bbe857eff4f7db6493d"
+    "source_snapshot": "sha256:900dfcab0d0ed6bf5109421d93b3fc453a58c59d30db904e9470e49c0b6da380"
   },
   "normalization": {
     "anchor_defaults": {
@@ -297,7 +297,7 @@
     },
     {
       "bytes": 42965,
-      "digest": "sha256:3fd6837ef47c0862110c02aa23e7ef4523b16c5bd563fd7e0c5bcdb32cedb931",
+      "digest": "sha256:f6d43013c7d8c0137d6563f8a12c589966b5e58a06e36f1ed9cb8432762a208c",
       "kind": "anchor",
       "path": "kag/indexes/shards/anchor/f.jsonl",
       "range": "f",
@@ -513,7 +513,7 @@
     },
     {
       "bytes": 26546,
-      "digest": "sha256:c06acc4e00ede61fc39b364d20dd5ad3edf208b71e85520a23eda612ed86c551",
+      "digest": "sha256:9f1c0c951fb3f6dc1158be35ef681be84101df5e4f60ab2d7bd2134e1115f751",
       "kind": "source",
       "path": "kag/indexes/shards/source/c.jsonl",
       "range": "c",
@@ -610,7 +610,7 @@
     },
     "index_identity": {
       "artifact_kind": "source_surface_index",
-      "content_digest": "f36ca97f09a4e003f1900e9a745b6ab0c8a8b5c276b73bbe857eff4f7db6493d",
+      "content_digest": "900dfcab0d0ed6bf5109421d93b3fc453a58c59d30db904e9470e49c0b6da380",
       "local_id": "index:repo-local:source-surfaces",
       "schema_ref": "aoa-kag:schemas/repo-local-kag-index.schema.json"
     },
