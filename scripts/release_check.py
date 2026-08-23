@@ -16,28 +16,15 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-RELEASE_VERSION = "0.1.0"
+RELEASE_VERSION = "0.1.1"
 RELEASE_TAG = f"v{RELEASE_VERSION}"
+PREVIOUS_RELEASE_TAG = "v0.1.0"
+PREVIOUS_RELEASE_COMMIT = "58a53f69bd4ecb2d40a24534bd42f0ce0148367b"
 KAG_TAG = "v0.5.0"
 KAG_COMMIT = "813a7f69dc96ec031dad9b897a6991792cc48b7a"
-STATS_TAG = "v0.2.0"
-STATS_COMMIT = "dc608fd5de3fcaf0301f356c9efd52e2bdd350ce"
-RECONCILIATION_COMMITS = (
-    "0901eb59ad7815689f156134ed7bf083f732e4be",
-    "9869dc063e30d8d20dc94cef997176f6acb06bc3",
-    "edcd6981e5091cf9bdf13702d0a1ebb5550bccb8",
-    "b736baad754eb6b9035dd01e08bb415efbab1145",
-    "39342d5f87470c0564c605ef6a38694e76d570b4",
-    "98b9c32e98110ca2032a92558fb4369714d7ff2c",
-    "19cb8da351f8396b360d2bc3385a6e7d5f24ac69",
-    "755fbd504556f3508613dafda49d366c4fc26e1a",
-    "f0a2ba364db170e6198361741c4dd3688e242de1",
-    "200f019ae6d3827c06046c9a61286584988bf7d4",
-    "0bce839df06edba50553fb34ca758716792b05f6",
-    "e7d1c7d8cc659b6643e6c5fe050d3c693e43253b",
-    "45dc97667c104f17b71fcd13978de5172e5c4c8d",
-    "0d6f2574088cc64717a858f88edc7e3db7e98d05",
-)
+STATS_TAG = "v0.2.1"
+STATS_COMMIT = "339ecb2db22ac4552fa88756b650896ebbff5b56"
+FIRST_PARENT_SCOPE = f"{PREVIOUS_RELEASE_TAG}..HEAD"
 RELEASE_HEADINGS = (
     "### Summary",
     "### Added",
@@ -119,7 +106,7 @@ def verify_release_surfaces() -> str:
         fail("src/aoa_xda_connector/__init__.py is not synchronized to the release version")
 
     manifest = (ROOT / "connector" / "manifests" / "connector_manifest.yaml").read_text(encoding="utf-8")
-    if "release_version: 0.1.0" not in manifest or "release_tag: v0.1.0" not in manifest:
+    if f"release_version: {RELEASE_VERSION}" not in manifest or f"release_tag: {RELEASE_TAG}" not in manifest:
         fail("connector manifest is missing the exact release version and tag")
 
     changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
@@ -131,9 +118,18 @@ def verify_release_surfaces() -> str:
             fail(f"release section is missing {heading}")
     if not re.search(r"^### Summary\s*\n\s*- \S", section, re.M):
         fail("release section must contain a Summary bullet")
-    for commit in RECONCILIATION_COMMITS:
-        if commit not in section:
-            fail(f"release section does not reconcile first-parent commit {commit}")
+    if f"Previous release boundary: `{PREVIOUS_RELEASE_TAG}` at `{PREVIOUS_RELEASE_COMMIT}`" not in section:
+        fail("release section does not identify the immutable previous release boundary")
+    if f"First-parent range: `{FIRST_PARENT_SCOPE}`" not in section:
+        fail("release section does not identify the current first-parent range")
+    previous_tag = run(["git", "rev-parse", f"refs/tags/{PREVIOUS_RELEASE_TAG}^{{}}"])
+    if previous_tag.returncode != 0 or previous_tag.stdout.strip() != PREVIOUS_RELEASE_COMMIT:
+        observed = previous_tag.stdout.strip() or previous_tag.stderr.strip()
+        fail(f"previous release tag is not immutable at {PREVIOUS_RELEASE_COMMIT}: {observed}")
+    range_count = run(["git", "rev-list", "--first-parent", "--count", FIRST_PARENT_SCOPE])
+    if range_count.returncode != 0 or not range_count.stdout.strip().isdigit() or int(range_count.stdout.strip()) < 1:
+        detail = range_count.stdout.strip() or range_count.stderr.strip()
+        fail(f"release range has no first-parent successor commits: {detail}")
 
     banner = f"> Current release: `{RELEASE_TAG}`. See [CHANGELOG](CHANGELOG.md) for release notes."
     if banner not in (ROOT / "README.md").read_text(encoding="utf-8"):
@@ -202,7 +198,7 @@ def stats_root() -> Path:
                 observed = provider_head.stdout.strip() or provider_head.stderr.strip()
                 fail(f"AOA_STATS_ROOT is not the exact published {STATS_TAG} commit: {observed}")
             return candidate
-    fail("exact aoa-stats provider checkout is unavailable; set AOA_STATS_ROOT to v0.2.0")
+    fail(f"exact aoa-stats provider checkout is unavailable; set AOA_STATS_ROOT to {STATS_TAG}")
 
 
 def worktree_status() -> str:
@@ -282,6 +278,10 @@ def main() -> int:
                 "provider_refs": {
                     "aoa-kag": {"tag": KAG_TAG, "commit": KAG_COMMIT},
                     "aoa-stats": {"tag": STATS_TAG, "commit": STATS_COMMIT},
+                },
+                "previous_release": {
+                    "tag": PREVIOUS_RELEASE_TAG,
+                    "peeled_commit": PREVIOUS_RELEASE_COMMIT,
                 },
                 "source_only": True,
                 "artifact_registry_promotion": False,

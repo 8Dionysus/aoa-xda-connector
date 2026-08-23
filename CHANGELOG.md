@@ -6,7 +6,99 @@ release record, not a commit dump or a runtime health report.
 
 ## [Unreleased]
 
-Reserved for changes after `v0.1.0`.
+Reserved for changes after `v0.1.1`.
+
+## [0.1.1] - 2026-08-23
+
+### Summary
+
+- Corrective source release revalidating the XDA connector against the exact
+  published `aoa-stats@v0.2.1` provider commit.
+- Preserves the existing public-only, media-free, download-disabled source
+  boundary and the reference-only local measurement semantics.
+- Keeps `v0.1.0` immutable while publishing the successor required to carry
+  the corrected executable provider contract.
+
+### Added
+
+- Decision record `AOA-XDA-D-0003` for exact provider-before-consumer
+  revalidation and the bounded successor route.
+- Exact provider identity in the owner release output: tag `v0.2.1`, tag
+  object `45ec36ced2117bc387e3bd51fa1af52c2e70f83c`, peels to commit
+  `339ecb2db22ac4552fa88756b650896ebbff5b56`.
+
+### Changed
+
+- CI and `scripts/release_check.py` now require
+  `aoa-stats@v0.2.1` at commit
+  `339ecb2db22ac4552fa88756b650896ebbff5b56`.
+- Release metadata advances to `v0.1.1`; the owner release route still
+  creates only a source-only GitHub Release with no uploaded assets.
+- The first-parent reconciliation gate now binds the successor to the
+  immutable `v0.1.0` boundary instead of copying the initial release's ledger
+  into a corrective release.
+- The local KAG family is regenerated from the changed source tree; it remains
+  a derived source-linked record surface and does not replace authored meaning.
+
+### Fixed
+
+- Removed the stale current-provider assumption in the XDA consumer CI and
+  release-prep route without changing the local stats question or packet.
+- Kept provider-before-consumer ordering evidence exact: the published
+  provider commit is checked before the consumer successor is landed.
+
+### Deprecated
+
+- None. The prior `v0.1.0` release remains supported as immutable historical
+  source evidence and is not rewritten.
+
+### Removed
+
+- No connector capability or policy route is removed. Account, private,
+  attachment, media, download, write, reply, broad-crawl, and internal-search
+  routes remain outside the admitted contract.
+
+### Security
+
+- Source access remains `public`, media policy remains `none`, downloads remain
+  disabled, and default execution remains offline and read-only.
+- The consumer now rejects a moving or stale `aoa-stats` checkout by exact
+  commit identity.
+- No package-registry, SBOM, SLSA/in-toto, Sigstore/Cosign, artifact-admission,
+  runtime, or proof claim is created by this source-only release.
+
+### Validation
+
+- Exact `aoa-stats@v0.2.1` local stats-port validation passes, with the
+  unchanged XDA reference packet retaining its public/reference-only posture.
+- Owner connector validation, full test suite, CLI doctor and policy checks,
+  fixture/index/graph/eval smoke routes, local eval-port inspection, KAG
+  generated-family parity, release-prep, GitHub CI, tag identity, release
+  body, latest marker, and empty-asset checks are run by the release handoff.
+- Artifact verdicts, runtime health, proof, delivery closure, and human
+  acceptance remain reported separately rather than inferred from green source
+  validation.
+
+### Notes
+
+- This is a release-worthy consumer correction, not a stats semantic change:
+  the ten-occurrence reference measurement, ratio-of-sums aggregation,
+  missing/unknown/stale vocabulary, source revision requirement, and authority
+  ceiling remain unchanged.
+- Local wheel and sdist outputs are temporary validation evidence only. GitHub
+  source archives are not signed release assets.
+- Live XDA coverage, account-visible behavior, media retrieval, runtime health,
+  central eval proof, artifact admission, delivery, closure, and human
+  acceptance are not established by this source release.
+
+### First-Parent Reconciliation
+
+Previous release boundary: `v0.1.0` at `58a53f69bd4ecb2d40a24534bd42f0ce0148367b`.
+First-parent range: `v0.1.0..HEAD`.
+
+| Range | Human release entry | Classification and reason |
+| --- | --- | --- |
+| `v0.1.0..HEAD` | Exact `aoa-stats@v0.2.1` consumer revalidation | One bounded corrective successor scope: immutable provider pin, release-gate contract, release metadata, decision rationale, and regenerated derived KAG records. The exact landed commit and PR are recorded in the execution handoff; the release carrier is not presented as a separate product change. |
 
 ## [0.1.0] - 2026-08-22
 
