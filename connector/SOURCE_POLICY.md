@@ -7,6 +7,17 @@
 - Bounded crawl windows explicitly listed in profile seeds.
 - Sanitized local fixtures that preserve public page shape.
 
+## Machine Boundary
+
+The source registry and crawl-plan contract are intentionally narrower than
+the general public-page wording above. Every admitted source must use
+`access=public` and `media_policy=none`. The connector does not admit
+`account_visible`, `documents`, `thumbnails`, or `all` as deferred or
+best-effort modes; those values are invalid input and must fail closed.
+
+`download_default=disabled` remains a hard boundary. This release contains no
+account, attachment, media, download, or private-source capability.
+
 ## Forbidden
 
 - Login, account, conversations, private messages, or account-gated pages.

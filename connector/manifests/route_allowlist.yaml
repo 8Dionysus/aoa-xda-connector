@@ -1,5 +1,9 @@
 schema: aoa_connector_route_policy_v1
 source_family: xda
+access_modes:
+  - public
+media_policies:
+  - none
 allowed:
   - pattern: "https://xdaforums.com/t/*"
     reason: public thread pages

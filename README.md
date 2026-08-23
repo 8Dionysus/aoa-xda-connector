@@ -1,5 +1,7 @@
 # aoa-xda-connector
 
+> Current release: `v0.1.0`. See [CHANGELOG](CHANGELOG.md) for release notes.
+
 `aoa-xda-connector` is a GitHub-publishable AoA connector skeleton for public
 XDA forum evidence. It proves that the connector-family claim, conflict,
 freshness, applicability, warning, and answer-packet runtime can transfer

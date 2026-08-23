@@ -10,8 +10,11 @@ from pathlib import Path
 
 
 SOURCE_KINDS = {"thread", "forum", "profile_seed"}
-ACCESS_MODES = {"public", "account_visible"}
-MEDIA_POLICIES = {"none", "thumbnails", "documents", "all"}
+# The connector's public source boundary is deliberately closed.  Keeping
+# account-visible or media-bearing values in the operator registry would make
+# the CLI claim to support routes that the owner policy forbids.
+ACCESS_MODES = {"public"}
+MEDIA_POLICIES = {"none"}
 REGISTRY_SCHEMA = "aoa_xda_source_registry_v1"
 SOURCE_SCHEMA = "aoa_xda_source_v1"
 PLAN_SCHEMA = "aoa_xda_source_crawl_plan_v1"
@@ -108,8 +111,13 @@ def build_source_plan(*, run_id: str, sources: list[dict[str, object]], limit: i
     steps = []
     for source in sources:
         media = include_media or dict(source.get("media_policy", {})).get("include_media") or "none"
-        if media not in MEDIA_POLICIES:
-            raise ValueError(f"unsupported media policy: {media}")
+        _validate(
+            str(source.get("source_ref", "")),
+            str(source.get("kind", "")),
+            str(source.get("access", "")),
+            str(media),
+            source.get("trust_score") if isinstance(source.get("trust_score"), int | float) else None,
+        )
         steps.append(
             {
                 "source_id": source.get("source_id"),

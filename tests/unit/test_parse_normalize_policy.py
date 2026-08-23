@@ -1,8 +1,11 @@
 from pathlib import Path
 
+import pytest
+
 from aoa_xda_connector.normalize import normalize_snapshot
 from aoa_xda_connector.parse import decode_html, extract_posts, extract_title
 from aoa_xda_connector.policy.rules import route_decision
+from aoa_xda_connector.sources import build_source_plan, upsert_source
 
 
 FIXTURE_URL = "https://xdaforums.com/t/pixel-8-pro-husky-root-recovery-proof.4633839/"
@@ -37,3 +40,39 @@ def test_policy_denies_forbidden_routes() -> None:
     assert route_decision("https://xdaforums.com/search/123")["allowed"] is False
     assert route_decision("https://xdaforums.com/account/")["allowed"] is False
     assert route_decision("https://xdaforums.com/attachments/file.zip")["allowed"] is False
+
+
+def test_source_registry_closes_account_and_media_modes(tmp_path: Path) -> None:
+    with pytest.raises(ValueError, match="unsupported XDA access mode"):
+        upsert_source(
+            tmp_path,
+            source_ref=FIXTURE_URL,
+            kind="thread",
+            access="account_visible",
+            include_media="none",
+        )
+
+    with pytest.raises(ValueError, match="unsupported media policy"):
+        upsert_source(
+            tmp_path,
+            source_ref=FIXTURE_URL,
+            kind="thread",
+            access="public",
+            include_media="documents",
+        )
+
+    with pytest.raises(ValueError, match="unsupported XDA access mode"):
+        build_source_plan(
+            run_id="policy-closure",
+            limit=20,
+            sources=[
+                {
+                    "source_id": "account-visible",
+                    "source_ref": FIXTURE_URL,
+                    "kind": "thread",
+                    "access": "account_visible",
+                    "media_policy": {"include_media": "none"},
+                    "trust_score": 1.0,
+                }
+            ],
+        )

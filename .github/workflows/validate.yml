@@ -10,15 +10,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Check repo-local KAG index family
-        uses: 8Dionysus/aoa-kag/.github/actions/repo-local-kag-index@6a79e62c7d20b6b11406dee78f409ada4a51bb3f
+        uses: 8Dionysus/aoa-kag/.github/actions/repo-local-kag-index@813a7f69dc96ec031dad9b897a6991792cc48b7a
         with:
           history-ref: ${{ github.event.pull_request.base.sha || github.event.before || format('{0}^', github.sha) }}
           event-history-ref: ${{ github.event.pull_request.base.sha || github.event.before || format('{0}^', github.sha) }}
       - uses: actions/checkout@v4
         with:
           repository: 8Dionysus/aoa-stats
-          ref: 640882dbdd5588d7ecbc0085b1921ecbec207f5a
+          ref: dc608fd5de3fcaf0301f356c9efd52e2bdd350ce
           path: .deps/aoa-stats
       - uses: actions/setup-python@v5
         with:
@@ -31,3 +33,6 @@ jobs:
           AOA_STATS_ROOT: .deps/aoa-stats
       - run: python scripts/validate_connector.py
       - run: PYTHONPATH=src python -m pytest -q
+      - run: python scripts/release_check.py --release-prep
+        env:
+          AOA_STATS_ROOT: .deps/aoa-stats

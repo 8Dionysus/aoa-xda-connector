@@ -1,5 +1,7 @@
 schema: aoa_connector_manifest_v1
 connector_id: aoa-xda-connector
+release_version: 0.1.0
+release_tag: v0.1.0
 source_family: xda
 runtime_contract: docs/RUNTIME_CONTRACT.md
 source_policy: connector/SOURCE_POLICY.md
