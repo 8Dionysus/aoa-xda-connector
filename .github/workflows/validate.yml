@@ -9,27 +9,27 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     env:
-      AOA_KAG_PROVIDER_TAG: v0.5.2
-      AOA_KAG_PROVIDER_COMMIT: 8136d3eb629da28cea1206d13a8f1df52ee14739
-      AOA_KAG_ACTION_COMMIT: cc0ba190c932921f1e23dff4536229f359275f8a
+      AOA_KAG_PROVIDER_TAG: v0.5.0
+      AOA_KAG_PROVIDER_COMMIT: f46f146cc79a26fa81ad0f400b9c5774df293e57
+      AOA_KAG_ACTION_COMMIT: f46f146cc79a26fa81ad0f400b9c5774df293e57
       AOA_KAG_ACTION_BLOB_SHA1: 70df507f883dd6bf669aaa15d0808a623eccb6b4
       AOA_KAG_ACTION_CONTENT_SHA256: 4f6e18947e00a818d6c2efcd93381c7eb710aa5481933deeb399c300e9a8a8d5
-      AOA_STATS_PROVIDER_TAG: v0.2.2
-      AOA_STATS_PROVIDER_COMMIT: f119805cda69b3edeb2a4c5e407368d70e68650d
+      AOA_STATS_PROVIDER_TAG: v0.2.0
+      AOA_STATS_PROVIDER_COMMIT: 88ff38b1b38eef939f2c5b4541cbe8363a05fc8d
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Check repo-local KAG index family
-        uses: 8Dionysus/aoa-kag/.github/actions/repo-local-kag-index@cc0ba190c932921f1e23dff4536229f359275f8a
+        uses: 8Dionysus/aoa-kag/.github/actions/repo-local-kag-index@f46f146cc79a26fa81ad0f400b9c5774df293e57
         with:
           history-ref: ${{ github.event.pull_request.base.sha || github.event.before || format('{0}^', github.sha) }}
           event-history-ref: ${{ github.event.pull_request.base.sha || github.event.before || format('{0}^', github.sha) }}
       - uses: actions/checkout@v4
         with:
           repository: 8Dionysus/aoa-stats
-          ref: f119805cda69b3edeb2a4c5e407368d70e68650d
+          ref: 88ff38b1b38eef939f2c5b4541cbe8363a05fc8d
           path: .deps/aoa-stats
       - uses: actions/setup-python@v5
         with:

@@ -16,18 +16,18 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-RELEASE_VERSION = "0.1.2"
+RELEASE_VERSION = "0.1.0"
 RELEASE_TAG = f"v{RELEASE_VERSION}"
-PREVIOUS_RELEASE_TAG = "v0.1.1"
-PREVIOUS_RELEASE_COMMIT = "166a166f59bf819232a10e0046ee17a6a801542e"
-KAG_TAG = "v0.5.2"
-KAG_COMMIT = "8136d3eb629da28cea1206d13a8f1df52ee14739"
-KAG_ACTION_COMMIT = "cc0ba190c932921f1e23dff4536229f359275f8a"
+RECONCILIATION_START_COMMIT = "0901eb59ad7815689f156134ed7bf083f732e4be"
+MIN_FIRST_PARENT_COMMIT_COUNT = 17
+KAG_TAG = "v0.5.0"
+KAG_COMMIT = "f46f146cc79a26fa81ad0f400b9c5774df293e57"
+KAG_ACTION_COMMIT = "f46f146cc79a26fa81ad0f400b9c5774df293e57"
 KAG_ACTION_BLOB_SHA1 = "70df507f883dd6bf669aaa15d0808a623eccb6b4"
 KAG_ACTION_CONTENT_SHA256 = "4f6e18947e00a818d6c2efcd93381c7eb710aa5481933deeb399c300e9a8a8d5"
-STATS_TAG = "v0.2.2"
-STATS_COMMIT = "f119805cda69b3edeb2a4c5e407368d70e68650d"
-FIRST_PARENT_SCOPE = f"{PREVIOUS_RELEASE_TAG}..HEAD"
+STATS_TAG = "v0.2.0"
+STATS_COMMIT = "88ff38b1b38eef939f2c5b4541cbe8363a05fc8d"
+FIRST_PARENT_SCOPE = f"{RECONCILIATION_START_COMMIT}..HEAD"
 RELEASE_HEADINGS = (
     "### Summary",
     "### Added",
@@ -121,18 +121,24 @@ def verify_release_surfaces() -> str:
             fail(f"release section is missing {heading}")
     if not re.search(r"^### Summary\s*\n\s*- \S", section, re.M):
         fail("release section must contain a Summary bullet")
-    if f"Previous release boundary: `{PREVIOUS_RELEASE_TAG}` at `{PREVIOUS_RELEASE_COMMIT}`" not in section:
-        fail("release section does not identify the immutable previous release boundary")
-    if f"First-parent range: `{FIRST_PARENT_SCOPE}`" not in section:
+    if f"Campaign first-parent base: `{RECONCILIATION_START_COMMIT}^`" not in section:
+        fail("release section does not identify the campaign first-parent base")
+    if f"First-parent range: `{RECONCILIATION_START_COMMIT}..HEAD` (inclusive start)" not in section:
         fail("release section does not identify the current first-parent range")
-    previous_tag = run(["git", "rev-parse", f"refs/tags/{PREVIOUS_RELEASE_TAG}^{{}}"])
-    if previous_tag.returncode != 0 or previous_tag.stdout.strip() != PREVIOUS_RELEASE_COMMIT:
-        observed = previous_tag.stdout.strip() or previous_tag.stderr.strip()
-        fail(f"previous release tag is not immutable at {PREVIOUS_RELEASE_COMMIT}: {observed}")
+    start_commit = run(["git", "rev-parse", RECONCILIATION_START_COMMIT])
+    if start_commit.returncode != 0 or start_commit.stdout.strip() != RECONCILIATION_START_COMMIT:
+        observed = start_commit.stdout.strip() or start_commit.stderr.strip()
+        fail(f"campaign first-parent start commit is unavailable: {observed}")
     range_count = run(["git", "rev-list", "--first-parent", "--count", FIRST_PARENT_SCOPE])
-    if range_count.returncode != 0 or not range_count.stdout.strip().isdigit() or int(range_count.stdout.strip()) < 1:
+    if range_count.returncode != 0 or not range_count.stdout.strip().isdigit():
         detail = range_count.stdout.strip() or range_count.stderr.strip()
-        fail(f"release range has no first-parent successor commits: {detail}")
+        fail(f"release range first-parent count is unavailable: {detail}")
+    first_parent_count = int(range_count.stdout.strip()) + 1
+    if first_parent_count < MIN_FIRST_PARENT_COMMIT_COUNT:
+        fail(
+            f"release range has fewer than {MIN_FIRST_PARENT_COMMIT_COUNT} first-parent commits: "
+            f"{first_parent_count}"
+        )
 
     banner = f"> Current release: `{RELEASE_TAG}`. See [CHANGELOG](CHANGELOG.md) for release notes."
     if banner not in (ROOT / "README.md").read_text(encoding="utf-8"):
@@ -302,9 +308,10 @@ def main() -> int:
                     },
                     "aoa-stats": {"tag": STATS_TAG, "commit": STATS_COMMIT},
                 },
-                "previous_release": {
-                    "tag": PREVIOUS_RELEASE_TAG,
-                    "peeled_commit": PREVIOUS_RELEASE_COMMIT,
+                "reconciliation": {
+                    "start_commit": RECONCILIATION_START_COMMIT,
+                    "first_parent_scope": FIRST_PARENT_SCOPE,
+                    "minimum_first_parent_commits": MIN_FIRST_PARENT_COMMIT_COUNT,
                 },
                 "source_only": True,
                 "artifact_registry_promotion": False,

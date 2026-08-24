@@ -9,49 +9,49 @@
     "assembly": "deterministic-on-demand",
     "files": [
       {
-        "content_digest": "91a6c0f92eb2556984c3bcc5a056ff201a30c196423ffe57c185b59c9216c6da",
+        "content_digest": "802f8fcd72e4724ca43c9df3a3b12bf735d4c596b314deda40922207150f0bb5",
         "kind": "source",
         "path": "kag/indexes/source_surface_index.json",
         "records": 101,
         "schema_version": "aoa-repo-local-kag-index-v2"
       },
       {
-        "content_digest": "dfba0a7a7a3cf4daaa95046386933b0dbd4c73372f6e853e2b64434cac757426",
+        "content_digest": "a29f0afe122bcc23c4d6c8adcb4e99d1d2c84a450dcaaed2939f0a608c12aec6",
         "kind": "artifact",
         "path": "kag/indexes/repo_artifact_index.json",
         "records": 101,
         "schema_version": "aoa-repo-local-kag-repository-index-v2"
       },
       {
-        "content_digest": "e13c5df99302fa714a63b1a6518f2f3c91b37186f8f1ae847fc4253c91883296",
+        "content_digest": "973087e3ab700926b210db39bb32446abc6fe259cbbaa44d0b4062c0bb0f4552",
         "kind": "anchor",
         "path": "kag/indexes/repo_anchor_index.json",
-        "records": 921,
+        "records": 900,
         "schema_version": "aoa-repo-local-kag-repository-index-v2"
       },
       {
-        "content_digest": "3bb0c42f809ab1de8e0956eb15d89453245a4a852ecdca2d5808eb435f1c2a0e",
+        "content_digest": "25a4dcb66ea4e40b087ae8ef2a7cadfb1b1068673b503b321550833713c32588",
         "kind": "entity",
         "path": "kag/indexes/repo_entity_index.json",
         "records": 337,
         "schema_version": "aoa-repo-local-kag-repository-index-v2"
       },
       {
-        "content_digest": "f07c5be0e98ffdfd4ba6414a131651429f3bc6a6a8f28d731a33d8ea018490de",
+        "content_digest": "37722a55942afe5e58a17c99540d96d80a0165b41d498bbb3e79bc35b97eac20",
         "kind": "event",
         "path": "kag/indexes/repo_event_index.json",
-        "records": 35,
+        "records": 34,
         "schema_version": "aoa-repo-local-kag-repository-index-v2"
       },
       {
-        "content_digest": "b4e9ac40ac116bf98fae42c39fa3fc6fcf74753eb2fe1b955e07f5c6ba738fd2",
+        "content_digest": "9c6f81c7721df1f37cbcc8bb761d7f7de7231be1f8621ceb4b91940675b5decc",
         "kind": "assertion",
         "path": "kag/indexes/repo_assertion_index.json",
         "records": 188,
         "schema_version": "aoa-repo-local-kag-repository-index-v2"
       },
       {
-        "content_digest": "c92730383deb2d68556fbab189a6e5daa0ebf2b941aa5d013e4a74292f9ec3e3",
+        "content_digest": "cb4cbd9db6d85eeb798da12c0bf8a9921247b6846f22f740cd70c667fbc43092",
         "kind": "relation",
         "path": "kag/indexes/repo_relation_index.json",
         "records": 735,
@@ -62,10 +62,10 @@
   },
   "family_identity": {
     "artifact_kind": "repo_local_kag_portable_family",
-    "content_digest": "23333afb2a1ceb92c8b4e6af473593812ce6ac2775ed7bb169b2dfde5edc527d",
+    "content_digest": "4c186a8d8828bb0c16a2701eba9ff8a208d5f15b9edacbc3d0877a134d347da9",
     "local_id": "family:repo-local:portable-record-corpus",
     "schema_ref": "aoa-kag:schemas/repo-local-kag-family-manifest.schema.json",
-    "source_snapshot": "sha256:91a6c0f92eb2556984c3bcc5a056ff201a30c196423ffe57c185b59c9216c6da"
+    "source_snapshot": "sha256:802f8fcd72e4724ca43c9df3a3b12bf735d4c596b314deda40922207150f0bb5"
   },
   "normalization": {
     "anchor_defaults": {
@@ -176,40 +176,40 @@
   "schema_version": "aoa-repo-local-kag-family-manifest-v3",
   "shards": [
     {
-      "bytes": 40595,
-      "digest": "sha256:4ceb1c95378cb8c016c162a07a71b2384e0f2ef096dfbe125ed5543a9c1fdca4",
+      "bytes": 40025,
+      "digest": "sha256:b02430a290bd28ae1b8b622488be3580bde1dd998a4d1fa2dfc098a16b49f093",
       "kind": "anchor",
       "path": "kag/indexes/shards/anchor/0.jsonl",
       "range": "0",
-      "records": 57
+      "records": 56
     },
     {
-      "bytes": 33918,
-      "digest": "sha256:129e1a7f3d30c4fae74fcb0abad656e28cb4d80dd92b3b8af37b48046470b149",
+      "bytes": 33366,
+      "digest": "sha256:3baaadf3e40578bf2731d3f3d81221b69b7c504505e47a3759823df9979934d4",
       "kind": "anchor",
       "path": "kag/indexes/shards/anchor/1.jsonl",
       "range": "1",
-      "records": 52
+      "records": 51
     },
     {
-      "bytes": 40567,
-      "digest": "sha256:27ec4b8f23ea7284d0444de01fe113cab7716ee42e567d4d82a1ae91ce401e53",
+      "bytes": 39449,
+      "digest": "sha256:8e3e90634946c03e0dad632f1010dfd13481a427a336432ae941547f4b53e65f",
       "kind": "anchor",
       "path": "kag/indexes/shards/anchor/2.jsonl",
       "range": "2",
-      "records": 50
+      "records": 48
     },
     {
-      "bytes": 42237,
-      "digest": "sha256:ef5b6da2a45ae71583e8b6f531bf1350d03d5d6c016e848290f837eb97e9e9aa",
+      "bytes": 41114,
+      "digest": "sha256:0aba7fe28c918ca5967eb29dea044add23291011460516223da2a1370bc5b56b",
       "kind": "anchor",
       "path": "kag/indexes/shards/anchor/3.jsonl",
       "range": "3",
-      "records": 55
+      "records": 53
     },
     {
       "bytes": 50000,
-      "digest": "sha256:e52e10c258cc3284133a64b75407ecb9eff081d1d722e1d71c43ac416ce27874",
+      "digest": "sha256:94a2175132cc0cd09ef79c47f81c2dc3d878bdaa90ed0ac20c92dcc59bf0e495",
       "kind": "anchor",
       "path": "kag/indexes/shards/anchor/4.jsonl",
       "range": "4",
@@ -217,107 +217,107 @@
     },
     {
       "bytes": 50401,
-      "digest": "sha256:dc19a5a2022082f894a4688ad296fbc76fcbf8248cd5848fa3ccab557b429dfc",
+      "digest": "sha256:efcddc8a1731082eefd5c4ae1866585cc6fc1278c21d92a20fe45ada4e9f67d6",
       "kind": "anchor",
       "path": "kag/indexes/shards/anchor/5.jsonl",
       "range": "5",
       "records": 58
     },
     {
-      "bytes": 47816,
-      "digest": "sha256:2334351392fd794c63bb566b0eba62b4765c51ab8d7d60221510e8e4d833b622",
+      "bytes": 46142,
+      "digest": "sha256:0af3e87eb9d07dbec960145e4d1d57dced6615e6495addc3dff2d144396c4797",
       "kind": "anchor",
       "path": "kag/indexes/shards/anchor/6.jsonl",
       "range": "6",
-      "records": 56
+      "records": 53
     },
     {
-      "bytes": 45828,
-      "digest": "sha256:6185b43ff3cbb51070bd6f8b4d46a468a3b119e0631d38a23f2ae4b9c9493f48",
+      "bytes": 45282,
+      "digest": "sha256:f7f70b239b34f0001e1a1abe075c9f3cf7bc0d5115af454a62c737b0d108283f",
       "kind": "anchor",
       "path": "kag/indexes/shards/anchor/7.jsonl",
       "range": "7",
-      "records": 59
+      "records": 58
     },
     {
-      "bytes": 52247,
-      "digest": "sha256:4e90809ffb3452495b4a0b01ef8244e05aa3ab0e7844cacd7478d995b6bc1fca",
+      "bytes": 51107,
+      "digest": "sha256:5fef4e4ff4056ead9236d04554ca75d21f9a54d3a1d7c77b9323c9629b602bf1",
       "kind": "anchor",
       "path": "kag/indexes/shards/anchor/8.jsonl",
       "range": "8",
-      "records": 55
+      "records": 53
     },
     {
-      "bytes": 66283,
-      "digest": "sha256:5d8d45568cbd9c08d976a4bc7ee37f737485ebdb4de50aade1c7e0e7e7cff1ac",
+      "bytes": 66419,
+      "digest": "sha256:821933f010eeafa7dbe137f16af7cde695c1625c70210e8fbbbe6442e3d8af20",
       "kind": "anchor",
       "path": "kag/indexes/shards/anchor/9.jsonl",
       "range": "9",
       "records": 67
     },
     {
-      "bytes": 59399,
-      "digest": "sha256:dddbfee073b4e8b7bb00b7ac4689884f252ab688a05d2fe6a4ed4c66d41f9777",
+      "bytes": 58831,
+      "digest": "sha256:91dc3a73d81778eff218b52d5dbec2e7591f27993ee9f1dc50f13c5ae32820d2",
       "kind": "anchor",
       "path": "kag/indexes/shards/anchor/a.jsonl",
       "range": "a",
-      "records": 71
+      "records": 70
     },
     {
-      "bytes": 45915,
-      "digest": "sha256:aa4da0e689e63cecea9ffc7d0913cd645621ab43023fee3a6b8f24f7f4a9f5ab",
+      "bytes": 45957,
+      "digest": "sha256:98959774ec2552d01dfb17c70fab3f981389f9c607699f48b421184e0845aacb",
       "kind": "anchor",
       "path": "kag/indexes/shards/anchor/b.jsonl",
       "range": "b",
       "records": 56
     },
     {
-      "bytes": 58603,
-      "digest": "sha256:f7599bbc21bd3203e0d86d133a1bc693f608ee7158578f59d9994a9313971bac",
+      "bytes": 58049,
+      "digest": "sha256:d6b9a3eb9caeb8758c59ff4e21255c4fc3c14441211937e2bab5e30289a12cb1",
       "kind": "anchor",
       "path": "kag/indexes/shards/anchor/c.jsonl",
       "range": "c",
-      "records": 61
+      "records": 60
     },
     {
-      "bytes": 62322,
-      "digest": "sha256:4068077e77ef0f7dcafcb347428d2aee4d6891932b5be9e8edfe005b2eccdd61",
+      "bytes": 61768,
+      "digest": "sha256:01021e06d5a70bb101014249d6f8cf273e031fd1c9781c00a751c6694f3315d5",
       "kind": "anchor",
       "path": "kag/indexes/shards/anchor/d.jsonl",
       "range": "d",
-      "records": 47
+      "records": 46
     },
     {
-      "bytes": 57016,
-      "digest": "sha256:22c10c7937b931f4da71bc69065fc598fae14b991c9a397bc9d4a73c64685cc5",
+      "bytes": 55901,
+      "digest": "sha256:1b0aebf72ff26fc377f51d57e8bc362efca5fb3a9983a7a0c45acc23444c72bb",
       "kind": "anchor",
       "path": "kag/indexes/shards/anchor/e.jsonl",
       "range": "e",
-      "records": 59
+      "records": 57
     },
     {
-      "bytes": 47410,
-      "digest": "sha256:fe3b12b27dcbd1b4a372381228d0161587b283f9ba57a2799f3c6c03fd428d8b",
+      "bytes": 45060,
+      "digest": "sha256:cc80150795d8d9a9fa2cd6472a0c8d9361fe3b28e9d65a58a34fd5209f3bc488",
       "kind": "anchor",
       "path": "kag/indexes/shards/anchor/f.jsonl",
       "range": "f",
-      "records": 64
+      "records": 60
     },
     {
-      "bytes": 2260,
-      "digest": "sha256:04108a2c2e625f7fda7dcb26e847291936ff20c4de5aea59fda226b374cb0a79",
+      "bytes": 5683,
+      "digest": "sha256:5f9cdeeaca018a4820a7ead15ef3bb87925e5588dd4197a3747dcf7004ed0f64",
       "kind": "event",
       "path": "kag/indexes/shards/event/0.jsonl",
       "range": "0",
-      "records": 3
+      "records": 4
     },
     {
-      "bytes": 5631,
-      "digest": "sha256:9bd15104835cc59d0c6442e84383a9a2874b4d6a0656d25be369eb5b599668ed",
+      "bytes": 1535,
+      "digest": "sha256:3a2a5a617db6a8dd136e595e5228dc274ee987966168e64551effa2f8018230a",
       "kind": "event",
       "path": "kag/indexes/shards/event/1.jsonl",
       "range": "1",
-      "records": 3
+      "records": 2
     },
     {
       "bytes": 5240,
@@ -352,12 +352,12 @@
       "records": 3
     },
     {
-      "bytes": 3867,
-      "digest": "sha256:666dfbf12054eeafd53e3dfe8eb0cf46b7ea1bf50a9ef6e45a49111c1397d6ce",
+      "bytes": 3119,
+      "digest": "sha256:115509087f91dee30be666adf9f45c2d0cf8ab5a19b115f74b1150ff8fa6215b",
       "kind": "event",
       "path": "kag/indexes/shards/event/6.jsonl",
       "range": "6",
-      "records": 3
+      "records": 2
     },
     {
       "bytes": 797,
@@ -384,14 +384,6 @@
       "records": 1
     },
     {
-      "bytes": 748,
-      "digest": "sha256:1b6525e9662e0438f9d7535382ec43bf1b92f5062826bd19cf10133d48c50425",
-      "kind": "event",
-      "path": "kag/indexes/shards/event/a.jsonl",
-      "range": "a",
-      "records": 1
-    },
-    {
       "bytes": 8156,
       "digest": "sha256:34ba5a09f89ee4430bc7f19724374e511a1514d3170863aa5b9c315c64fea406",
       "kind": "event",
@@ -400,12 +392,12 @@
       "records": 2
     },
     {
-      "bytes": 8962,
-      "digest": "sha256:6d491a5d032335837b586fd30bbc6959f6b675e6b0ef8c683d138119de78240a",
+      "bytes": 13859,
+      "digest": "sha256:c72140496c0427ba35fd133a4f42979a3cc73d652da33d5867bf833694f2cca2",
       "kind": "event",
       "path": "kag/indexes/shards/event/c.jsonl",
       "range": "c",
-      "records": 3
+      "records": 5
     },
     {
       "bytes": 5419,
@@ -416,12 +408,12 @@
       "records": 1
     },
     {
-      "bytes": 28103,
-      "digest": "sha256:2e63c592387a9799c868f16a58505417a5d8c88590d1fda939a1b766f4b69f93",
+      "bytes": 27355,
+      "digest": "sha256:f6aa39847d2c539d856feae2ea36432e2581fc18befad7cc2df6d1e9166c57a2",
       "kind": "event",
       "path": "kag/indexes/shards/event/e.jsonl",
       "range": "e",
-      "records": 4
+      "records": 3
     },
     {
       "bytes": 937,
@@ -440,8 +432,8 @@
       "records": 4
     },
     {
-      "bytes": 24591,
-      "digest": "sha256:d405504d7d023d6f6e7a191e879c6f9e965676d48e5aa9c332c01bbcea061427",
+      "bytes": 22552,
+      "digest": "sha256:0b853fb8fe46802822b7276ab0f814447878161525c6a962891dc6cc4d5885e5",
       "kind": "source",
       "path": "kag/indexes/shards/source/1.jsonl",
       "range": "1",
@@ -465,7 +457,7 @@
     },
     {
       "bytes": 11850,
-      "digest": "sha256:7f903aff1a0966d5e5fc2f1fb77bc80aa057c48a83c3663bfc4bdfa34a05fcad",
+      "digest": "sha256:bf3c24929581cfa4932fa28d8c2cfadf87592bdf48ea2e19a3ff8c389c1134f2",
       "kind": "source",
       "path": "kag/indexes/shards/source/4.jsonl",
       "range": "4",
@@ -481,7 +473,7 @@
     },
     {
       "bytes": 24876,
-      "digest": "sha256:d585a27c4b512932de6ae662abcef69e3695300a7ad11e0c1b78ee32a1c0f08e",
+      "digest": "sha256:b1f93149fa7772625767fe34e466c3ed6eb6ac9e5ca6dcae82e09a411470e654",
       "kind": "source",
       "path": "kag/indexes/shards/source/6.jsonl",
       "range": "6",
@@ -489,7 +481,7 @@
     },
     {
       "bytes": 16645,
-      "digest": "sha256:2eb65d20be1e6e49386bbed13511623af683d0167ea0d003f145e2e924c6b9e8",
+      "digest": "sha256:62cf29b3797069dc31b9d3d67a790fb62ab0537f97423cfefff18828b2221cfd",
       "kind": "source",
       "path": "kag/indexes/shards/source/7.jsonl",
       "range": "7",
@@ -513,7 +505,7 @@
     },
     {
       "bytes": 18413,
-      "digest": "sha256:c7e7e83f32a5cf0a5f62492c71a62d89805a8c7f730479e1d1d49d0e6770e4ea",
+      "digest": "sha256:244029049217d2ff0442387327c74fe5263907296d9df976d3467dd1095ae3d9",
       "kind": "source",
       "path": "kag/indexes/shards/source/a.jsonl",
       "range": "a",
@@ -529,15 +521,15 @@
     },
     {
       "bytes": 26546,
-      "digest": "sha256:630d97185172d2a1dd9288235cb70891687288e5851e36beff0dc46906ece673",
+      "digest": "sha256:a81f4ceefdf84993cfda5787356277c62408efebae6753c09b52f58a123c7231",
       "kind": "source",
       "path": "kag/indexes/shards/source/c.jsonl",
       "range": "c",
       "records": 11
     },
     {
-      "bytes": 11776,
-      "digest": "sha256:d9ddb38336dad0314126a57099c5181e656c6525f6470a0894c200df2dbad847",
+      "bytes": 11812,
+      "digest": "sha256:87b5284214c584490dfe29a6c5218b69a74e8de2d04c796481f07e0477438956",
       "kind": "source",
       "path": "kag/indexes/shards/source/d.jsonl",
       "range": "d",
@@ -615,7 +607,7 @@
       "command_count": 10,
       "document_count": 36,
       "generated_count": 3,
-      "heading_count": 162,
+      "heading_count": 141,
       "mechanics_count": 0,
       "record_count": 101,
       "schema_count": 15,
@@ -626,7 +618,7 @@
     },
     "index_identity": {
       "artifact_kind": "source_surface_index",
-      "content_digest": "91a6c0f92eb2556984c3bcc5a056ff201a30c196423ffe57c185b59c9216c6da",
+      "content_digest": "802f8fcd72e4724ca43c9df3a3b12bf735d4c596b314deda40922207150f0bb5",
       "local_id": "index:repo-local:source-surfaces",
       "schema_ref": "aoa-kag:schemas/repo-local-kag-index.schema.json"
     },
@@ -723,12 +715,12 @@
     }
   },
   "summary": {
-    "anchor_records": 921,
-    "canonical_records": 1057,
-    "event_records": 35,
-    "shard_bytes": 1118660,
-    "shards": 48,
+    "anchor_records": 900,
+    "canonical_records": 1035,
+    "event_records": 34,
+    "shard_bytes": 1106951,
+    "shards": 47,
     "source_records": 101,
-    "tracked_bytes": 1138900
+    "tracked_bytes": 1126956
   }
 }
